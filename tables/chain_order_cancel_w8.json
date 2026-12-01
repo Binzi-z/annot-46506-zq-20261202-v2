@@ -1,0 +1,49 @@
+{
+  "format": "cabin-comparison-chain/v1",
+  "kind": "chain",
+  "width": 8,
+  "domain": [
+    -128,
+    127
+  ],
+  "default": "ALLOW",
+  "rule_id": "rule-v1",
+  "compiler": "auditor.tables.compile_order_cancel_chain",
+  "defects": [
+    "comparison_order_cancel"
+  ],
+  "planted": [
+    {
+      "defect": "comparison_order_cancel",
+      "mechanism": "比较链按首条命中求值；错误的反向下界守卫 x <= 0 -> LOCK 被插到 x <= 9 -> ALLOW 之前，顺序遮蔽（本应抵消错误守卫）失效，[-9, 0] 假 LOCK，最小见证 x=0。",
+      "expected_witness_x": 0
+    }
+  ],
+  "audit_note": "合成比较链靶标，用于覆盖“比较顺序抵消的假阳性”。",
+  "rules": [
+    {
+      "id": "r_low_ray",
+      "op": "<=",
+      "bound": -10,
+      "decision": "LOCK"
+    },
+    {
+      "id": "r_order_cancel_guard",
+      "op": "<=",
+      "bound": 0,
+      "decision": "LOCK"
+    },
+    {
+      "id": "r_middle_allow",
+      "op": "<=",
+      "bound": 9,
+      "decision": "ALLOW"
+    },
+    {
+      "id": "r_high_ray",
+      "op": ">=",
+      "bound": 10,
+      "decision": "LOCK"
+    }
+  ]
+}

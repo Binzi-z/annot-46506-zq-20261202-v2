@@ -1,0 +1,52 @@
+{
+  "format": "cabin-interval-table/v1",
+  "kind": "interval",
+  "width": 32,
+  "domain": [
+    -2147483648,
+    2147483647
+  ],
+  "rule_id": "rule-v1",
+  "compiler": "auditor.tables.compile_seeded_table",
+  "defects": [
+    "strict_high_inclusive",
+    "negative_floor_trunc"
+  ],
+  "buggy_ray_edges": {
+    "a_low": -6,
+    "b_high": 14
+  },
+  "planted": [
+    {
+      "defect": "strict_high_inclusive",
+      "mechanism": "高阈值闭包含比较 s >= T 被错编为严格 s > T；可达值 s=T 所在整段被下放为 ALLOW。",
+      "expected_witness_x": null
+    },
+    {
+      "defect": "negative_floor_trunc",
+      "mechanism": "截断在负数上误用地板除 y//D 而非向零截断；负余数使中间值多减 1，跨过 thr_lo 造成假 LOCK。",
+      "expected_witness_x": null
+    }
+  ],
+  "audit_note": "本文件是合成审计靶标，包含已知植入缺陷；由 build-fixtures 重新生成。",
+  "intervals": [
+    {
+      "lo": -2147483648,
+      "hi": -6,
+      "decision": "LOCK",
+      "note": "buggy low ray"
+    },
+    {
+      "lo": -5,
+      "hi": 13,
+      "decision": "ALLOW",
+      "note": "buggy middle window"
+    },
+    {
+      "lo": 14,
+      "hi": 2147483647,
+      "decision": "LOCK",
+      "note": "buggy high ray"
+    }
+  ]
+}

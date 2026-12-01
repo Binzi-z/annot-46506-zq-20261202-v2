@@ -1,0 +1,36 @@
+{
+  "format": "cabin-interval-table/v1",
+  "kind": "interval",
+  "width": 32,
+  "domain": [
+    -2147483648,
+    2147483647
+  ],
+  "rule_id": "rule-v1",
+  "compiler": "auditor.tables.compile_correct_table",
+  "defects": [],
+  "ray_edges": {
+    "a_low": -10,
+    "b_high": 10
+  },
+  "intervals": [
+    {
+      "lo": -2147483648,
+      "hi": -10,
+      "decision": "LOCK",
+      "note": "spec low ray: F(x)<=thr_lo"
+    },
+    {
+      "lo": -9,
+      "hi": 9,
+      "decision": "ALLOW",
+      "note": "spec middle window"
+    },
+    {
+      "lo": 10,
+      "hi": 2147483647,
+      "decision": "LOCK",
+      "note": "spec high ray: F(x)>=thr_hi"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "policy": "outside_inclusive",
+  "round_R": 4,
+  "round_tie": "away_from_zero",
+  "rule_id": "rule-v2",
+  "sat_hi": 9,
+  "sat_lo": -10,
+  "thr_hi": 5,
+  "thr_lo": -3,
+  "trunc_D": 3,
+  "trunc_mode": "toward_zero",
+  "width": 8
+}
